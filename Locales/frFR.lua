@@ -1,0 +1,40 @@
+local _, ns = ...
+
+if GetLocale() ~= "frFR" then return end
+
+-- Textes français. Tout texte absent ici retombe sur l'anglais.
+local L = ns.L
+
+L["TITLE"] = "Assistant Ingénierie"
+L["SKILL"] = "Ingénierie : %d / %d"
+L["NOT_LEARNED"] = "Tu n'as pas encore appris l'Ingénierie."
+L["NOT_LEARNED_HINT"] = "Va voir un maître ingénieur, puis rouvre cette fenêtre."
+L["DONE"] = "Ton Ingénierie est à 300. Bravo !"
+L["CURRENT_STEP"] = "Étape actuelle : %d à %d"
+L["NEXT_STEP"] = "Ensuite : %d à %d, %s"
+L["CRAFTS_LEFT"] = "Environ %d fabrications restantes"
+L["MATERIALS"] = "Matériaux pour ces fabrications"
+L["SOURCE_KNOWN"] = "Recette : déjà connue"
+L["SOURCE_TRAINER"] = "Recette : maître ingénieur"
+L["SOURCE_VENDOR"] = "Schéma : %s, vendu par %s"
+L["KEEP_TOOL"] = "Garde-le dans tes sacs : c'est un outil pour des recettes plus loin."
+L["TOOLS"] = "Outils à avoir sur toi :"
+L["RANK_HINT"] = "Apprends le rang %s auprès de ton maître (niveau %d requis)."
+L["RANK_APPRENTICE"] = "Apprenti"
+L["RANK_JOURNEYMAN"] = "Compagnon"
+L["RANK_EXPERT"] = "Expert"
+L["RANK_ARTISAN"] = "Artisan"
+L["SHOPPING_NOTHING"] = "Plus rien à acheter."
+L["CRAFT_EXTRA"] = "%d de plus à fabriquer"
+L["LOADING"] = "Chargement..."
+L["OR"] = " ou "
+L["RESET_DONE"] = "Position de la fenêtre réinitialisée."
+L["ROUTE_CREDIT"] = "Route : guide de montée Wowhead pour WoW Forever (novembre 2026)"
+L["SUBTITLE"] = "WoW Forever, de 1 à 300"
+L["TAB_STEP"] = "Étape actuelle"
+L["TAB_SHOP"] = "Liste de courses"
+L["SHOP_SUMMARY"] = "De %d à 300 : %d matériaux réunis sur %d"
+L["HIDE_DONE"] = "Masquer réunis"
+L["SHOW_ALL"] = "Tout afficher"
+L["BANK_NOTE"] = "Ouvre ta banque une fois pour compter son contenu."
+L["HELP"] = "Commandes : /inge (afficher ou cacher), /inge courses (onglet liste de courses), /inge reset (replacer la fenêtre)."
