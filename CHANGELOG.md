@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Fix: once you have moved the window, it now opens where you left it, also when it opens by itself with the profession window or when you switch profession tabs. `/enga reset` puts it back next to the profession window.
+
 ## 1.2.1
 
 - Fix: when you switch profession with the tabs of the profession window, the window now follows: it opens for Engineering and closes for any other profession, so the assistants no longer stack on top of each other.
@@ -32,6 +36,10 @@
 ---
 
 # Journal des modifications
+
+## 1.2.2
+
+- Correction : une fois que tu as déplacé la fenêtre, elle s'ouvre maintenant là où tu l'as laissée, aussi quand elle s'ouvre toute seule avec la fenêtre de métier ou quand tu changes d'onglet de métier. `/inge reset` la remet à côté de la fenêtre de métier.
 
 ## 1.2.1
 
