@@ -28,9 +28,16 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 - The bank is only counted after you have opened it once in the session.
 - The route follows Wowhead's WoW Forever Engineering leveling guide (updated 3 November 2026). Craft counts are estimates: each craft does not always give a skill point.
 
+## Minimap button and settings
+
+- A button sits around the minimap: left click opens or closes the window, right click opens the settings, and you can drag it around the minimap.
+- Engineering Assistant has its own page in the game menu: Options > AddOns > Engineering Assistant.
+- To hide or show the minimap button: the checkbox on that page, or `/enga minimap`.
+
 ## License
 
 MIT. Made by Aipickk.
+
 
 ---
 
@@ -63,6 +70,12 @@ Tu peux aussi l'ouvrir depuis le menu des addons à côté de la minicarte. Fais
 
 - La banque n'est comptée qu'après l'avoir ouverte une fois pendant la session.
 - La route suit le guide de montée d'Ingénierie de Wowhead pour WoW Forever (mis à jour le 3 novembre 2026). Les nombres de fabrications sont des estimations : chaque fabrication ne donne pas toujours un point.
+
+## Bouton de la minicarte et réglages
+
+- Un bouton se trouve autour de la minicarte : clic gauche pour ouvrir ou fermer la fenêtre, clic droit pour les réglages, et tu peux le faire glisser autour de la minicarte.
+- Assistant Ingénierie a sa propre page dans le menu du jeu : Options > AddOns > Assistant Ingénierie.
+- Pour cacher ou afficher le bouton de la minicarte : la case de cette page, ou `/inge minicarte`.
 
 ## Licence
 

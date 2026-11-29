@@ -11,6 +11,7 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 34
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\EngineeringAssistant\\Media\\Logo"
+ns.OPTIONS = { logo = LOGO, angle = 255 }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Workshop palette: dark steel with copper accents.
