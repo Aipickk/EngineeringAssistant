@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- The window opens by itself next to the Engineering window and closes with it (checkbox in Options > AddOns to turn it off).
+- Where to get each schematic of the route: vendor and zone, for your faction.
+- The recipe icon now shows the crafted item (same fix as Leatherworking Assistant, where some recipes showed the WoW logo).
+
 ## 1.1.0
 
 - Minimap button: left click opens or closes the window, right click opens the settings, drag it to move it around the minimap.
@@ -19,6 +25,12 @@
 ---
 
 # Journal des modifications
+
+## 1.2.0
+
+- La fenêtre s'ouvre toute seule à côté de la fenêtre d'Ingénierie et se ferme avec elle (case dans Options > AddOns pour le désactiver).
+- Où trouver chaque schéma de la route : vendeur et zone, pour ta faction.
+- L'icône de la recette montre maintenant l'objet fabriqué (même correction que pour Assistant Travail du cuir, où certaines recettes affichaient le logo WoW).
 
 ## 1.1.0
 

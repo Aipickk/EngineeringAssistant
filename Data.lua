@@ -12,7 +12,6 @@ local _, ns = ...
 --   mats     : { itemID, total quantity for the whole step }
 --   source   : "known", "trainer" or "vendor"
 --   pattern  : schematic item ID, for vendor recipes
---   npcs     : vendors that sell the schematic ({ name, faction })
 --   keep     : the product is a tool to keep in your bags
 ns.STEPS = {
     { min = 1,   max = 30,  spell = 3918,  product = 4357,  crafts = 32, source = "known",
@@ -54,10 +53,10 @@ ns.STEPS = {
     { min = 250, max = 260, spell = 19788, product = 15992, crafts = 27, source = "trainer",
       mats = { { 12365, 54 } } },                                             -- Dense Blasting Powder
     { min = 260, max = 285, spell = 19791, product = 15994, crafts = 25, source = "vendor",
-      pattern = 16042, npcs = { { "Gearcutter Cogspinner", "Alliance" }, { "Sovik", "Horde" } },
+      pattern = 16042,
       mats = { { 12359, 75 }, { 14047, 25 } } },                              -- Thorium Widget
     { min = 285, max = 300, spell = 19795, product = 16000, crafts = 15, source = "vendor",
-      pattern = 16047, npcs = { { "Xizzer Fizzbolt" } },
+      pattern = 16047,
       mats = { { 12359, 90 } } },                                             -- Thorium Tube
 }
 
@@ -78,6 +77,13 @@ ns.PARTS = {
     { item = 10505, mats = { { 7912, 2 } } },                            -- Solid Blasting Powder
     { item = 15992, mats = { { 12365, 2 } } },                           -- Dense Blasting Powder
 }
+
+-- Where to get the schematics of the route (see Sources.lua for the format).
+ns.SOURCES = ns.SOURCES or {}
+ns.SOURCES[16042] = { spell = 19791, vendors = { -- Schematic: Thorium Widget
+    { "Gearcutter Cogspinner", { 1537 }, "A" }, { "Sovik", { 1637 }, "H" } } }
+ns.SOURCES[16047] = { spell = 19795, vendors = { -- Schematic: Thorium Tube
+    { "Xizzer Fizzbolt", { 618 }, "AH" } } }
 
 -- Tools engineers keep in their bags, from the skill where the route needs them.
 ns.TOOLS = {

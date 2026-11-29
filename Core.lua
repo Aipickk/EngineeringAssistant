@@ -199,6 +199,13 @@ function ns.ToolsNeeded(skill)
     return result
 end
 
+function ns.KnowsRecipe(spellID)
+    if IsPlayerSpell and IsPlayerSpell(spellID) then
+        return true
+    end
+    return IsSpellKnown and IsSpellKnown(spellID) or false
+end
+
 -- The rank to train next, if the player is close to their current cap
 -- and allowed to train it. Returns the rank table or nil.
 function ns.NextRankHint(skill, maxSkill)
@@ -217,10 +224,58 @@ function ns.NextRankHint(skill, maxSkill)
 end
 
 ----------------------------------------------------------------------
+-- Opening next to the profession window
+----------------------------------------------------------------------
+
+local function ProfessionFrame()
+    return _G.ProfessionsFrame or _G.TradeSkillFrame
+end
+
+local function IsOurProfessionOpen()
+    if C_TradeSkillUI and C_TradeSkillUI.GetBaseProfessionInfo then
+        local info = C_TradeSkillUI.GetBaseProfessionInfo()
+        if info then
+            if info.professionID == ns.SKILL_LINE or info.skillLineID == ns.SKILL_LINE then
+                return true
+            end
+            local name = ns.GetSpellName(ns.PROFESSION_SPELL)
+            if name and info.professionName == name then
+                return true
+            end
+            return false
+        end
+    end
+    if GetTradeSkillLine then
+        local name = GetTradeSkillLine()
+        return name ~= nil and name == ns.GetSpellName(ns.PROFESSION_SPELL)
+    end
+    return false
+end
+
+local autoOpened = false
+
+local function OnProfessionShown()
+    if not ns.db.autoOpen or not IsOurProfessionOpen() then
+        return
+    end
+    if ns.ShowNextTo then
+        autoOpened = ns.ShowNextTo(ProfessionFrame())
+    end
+end
+
+local function OnProfessionClosed()
+    if autoOpened and ns.HideAutoOpened then
+        ns.HideAutoOpened()
+    end
+    autoOpened = false
+end
+
+----------------------------------------------------------------------
 -- Saved settings
 ----------------------------------------------------------------------
 
 local defaults = {
+    autoOpen = true,
     shown = true,
     tab = "step",
     hideDone = false,
@@ -271,6 +326,14 @@ local function SafeRegister(event)
 end
 
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "TRADE_SKILL_SHOW" then
+        C_Timer.After(0, OnProfessionShown)
+        ns.QueueRefresh()
+        return
+    elseif event == "TRADE_SKILL_CLOSE" then
+        OnProfessionClosed()
+        return
+    end
     if event == "ADDON_LOADED" and arg1 == addonName then
         InitDB()
     elseif event == "PLAYER_LOGIN" then
@@ -292,6 +355,8 @@ SafeRegister("BANKFRAME_OPENED")
 SafeRegister("GET_ITEM_INFO_RECEIVED")
 SafeRegister("TRADE_SKILL_LIST_UPDATE")
 SafeRegister("PLAYER_LEVEL_UP")
+SafeRegister("TRADE_SKILL_SHOW")
+SafeRegister("TRADE_SKILL_CLOSE")
 
 ----------------------------------------------------------------------
 -- Slash commands and addon compartment

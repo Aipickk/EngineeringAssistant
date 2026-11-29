@@ -11,7 +11,7 @@ local INNER = WIDTH - PAD * 2
 local ROW_HEIGHT = 34
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\EngineeringAssistant\\Media\\Logo"
-ns.OPTIONS = { logo = LOGO, angle = 255 }
+ns.OPTIONS = { logo = LOGO, angle = 255, checks = { { "AUTO_OPEN", function() return ns.db.autoOpen end, function(v) ns.db.autoOpen = v end } } }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 -- Workshop palette: dark steel with copper accents.
@@ -410,7 +410,7 @@ local function RefreshStepPage(skill)
 
     local step = ns.STEPS[index]
     ui.stepLabel:SetText(string.format(L["CURRENT_STEP"], step.min, step.max))
-    ui.recipeIcon.texture:SetTexture(ns.GetSpellIcon(step.spell) or QUESTION)
+    ui.recipeIcon.texture:SetTexture((step.product and ns.GetItemIcon(step.product)) or ns.GetSpellIcon(step.spell) or QUESTION)
     ui.recipeName:SetText(ns.GetSpellName(step.spell) or L["LOADING"])
     ui.recipe.tipKind, ui.recipe.tipID = "spell", step.spell
 
@@ -418,21 +418,12 @@ local function RefreshStepPage(skill)
     ui.craftsLeft:SetText(string.format(L["CRAFTS_LEFT"], crafts))
     ui.stepBar:SetValue((math.max(skill, step.min) - step.min) / (step.max - step.min))
 
-    if step.source == "vendor" then
+    if step.source == "known" or ns.KnowsRecipe(step.spell) then
+        ui.source:SetText(L["SOURCE_KNOWN"])
+    elseif step.pattern then
         local pattern = ns.GetItemName(step.pattern) or L["LOADING"]
-        local faction = UnitFactionGroup and UnitFactionGroup("player")
-        local names = {}
-        for _, npc in ipairs(step.npcs) do
-            if not npc[2] or npc[2] == faction then
-                names[#names + 1] = npc[1]
-            end
-        end
-        if #names == 0 then
-            for _, npc in ipairs(step.npcs) do
-                names[#names + 1] = npc[1]
-            end
-        end
-        ui.source:SetText(string.format(L["SOURCE_VENDOR"], pattern, table.concat(names, L["OR"])))
+        local where = ns.RecipeSourceText(step.pattern, 3)
+        ui.source:SetText(string.format(L["SOURCE_PATTERN"], pattern) .. (where and ("\n" .. where) or ""))
     elseif step.source == "trainer" then
         ui.source:SetText(L["SOURCE_TRAINER"])
     else
@@ -643,6 +634,27 @@ function ns.ShowWindow(tab)
     ns.db.shown = true
     frame:Show()
     ns.SelectTab(tab or ns.db.tab or "step")
+end
+
+-- Opens the window glued to the right of another frame (the profession
+-- window). Returns true if this call opened it.
+function ns.ShowNextTo(anchor)
+    ns.CreateUI()
+    if frame:IsShown() or not anchor then
+        return false
+    end
+    frame:ClearAllPoints()
+    frame:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 6, 0)
+    frame:Show()
+    ns.SelectTab(ns.db.tab or "step")
+    return true
+end
+
+function ns.HideAutoOpened()
+    if frame then
+        frame:Hide()
+        RestorePosition()
+    end
 end
 
 function ns.HideWindow()
