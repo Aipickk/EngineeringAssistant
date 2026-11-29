@@ -6,8 +6,9 @@
 
 - Detects your Engineering skill and shows the current step of the route: the recipe, its range, and about how many crafts are left.
 - Lists the materials for the rest of the step, with what you have in your bags and bank (green when you have enough, red when you don't).
-- Tells you where the recipe comes from: already known, your trainer, or the vendor who sells the schematic and their zone (only the vendors of your faction are shown).
-- Tools reminder: Blacksmith Hammer, Arclight Spanner and Gyromatic Micro-Adjustor, in green when they are in your bags and in red when they are missing. Steps that make a tool tell you to keep it.
+- Tells you where the recipe comes from: already known, your trainer, or where to get the schematic: vendor and zone (only the vendors of your faction are shown), monster, zone and level if it drops, quest and zone if a quest gives it.
+- Tools reminder: the Blacksmith Hammer (from 30) and the Arclight Spanner (from 125), in green when they are in your bags and in red when they are missing. The step that makes the spanner tells you to keep it.
+- **Gear to craft and wear**: under the materials, up to three pieces you can craft now and wear at your level, one per slot, picked for your class (goggles, guns, trinkets, cloaks...). Pieces whose recipe you know and that still give skill points come first; otherwise the note says where to get the schematic: the vendor and zone, the monster with its zone and level, or the quest. Pieces you already have, or slots where you already wear gear of the same or higher level, are hidden.
 - Reminds you to train the next rank (Journeyman, Expert, Artisan) when you reach it, with the character level it needs.
 - Smart shopping list from your current skill to 300. Engineering reuses its own parts (bolts, blasting powder, tubes, frameworks...): the list does not ask you to buy parts the route makes for you. When the route uses more of a part than it makes, it tells you how many extra to craft and adds their materials to the list.
 - Progress bar per material and a button to hide what you already have.
@@ -51,8 +52,9 @@ MIT. Made by Aipickk.
 
 - Détecte ta compétence d'Ingénierie et affiche l'étape actuelle de la route : la recette, sa tranche et environ combien de fabrications il reste.
 - Liste les matériaux pour finir l'étape, avec ce que tu as dans tes sacs et ta banque (en vert quand tu en as assez, en rouge sinon).
-- Indique où apprendre la recette : déjà connue, chez ton maître, ou chez le vendeur du schéma et sa zone (seuls les vendeurs de ta faction sont affichés).
-- Rappel des outils : Marteau de forgeron, Clé plate arc-lumière et Micro-ajusteur gyromatique, en vert quand ils sont dans tes sacs et en rouge quand ils manquent. Les étapes qui fabriquent un outil te disent de le garder.
+- Indique où apprendre la recette : déjà connue, chez ton maître, ou où trouver le schéma : vendeur et zone (seuls les vendeurs de ta faction sont affichés), monstre, zone et niveau s'il tombe sur des monstres, quête et zone s'il vient d'une quête.
+- Rappel des outils : le Marteau de forgeron (dès 30) et la Clé plate arc-lumière (dès 125), en vert quand ils sont dans tes sacs et en rouge quand ils manquent. L'étape qui fabrique la clé te dit de la garder.
+- **À fabriquer pour t'équiper** : sous les matériaux, jusqu'à trois pièces que tu peux fabriquer maintenant et porter à ton niveau, une par emplacement, choisies selon ta classe (lunettes, fusils, bijoux, capes…). Les pièces dont tu connais la recette et qui font encore monter ta compétence passent en premier ; sinon, la note dit où trouver le schéma : le vendeur et sa zone, le monstre avec sa zone et son niveau, ou la quête. Les pièces que tu as déjà, ou les emplacements où tu portes déjà une pièce de même niveau ou plus, sont cachés.
 - Te rappelle d'apprendre le rang suivant (Compagnon, Expert, Artisan) au bon moment, avec le niveau de personnage requis.
 - Liste de courses intelligente de ta compétence actuelle jusqu'à 300. L'Ingénierie réutilise ses propres pièces (boulons, poudres d'explosion, tubes, armatures…) : la liste ne te fait pas acheter les pièces que la route te fait fabriquer. Quand la route utilise plus d'une pièce qu'elle n'en fabrique, elle t'indique combien en fabriquer en plus et ajoute leurs matériaux à la liste.
 - Une barre de progression par matériau et un bouton pour masquer ce que tu as déjà.

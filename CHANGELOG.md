@@ -3,7 +3,9 @@
 ## 1.2.0
 
 - The window opens by itself next to the Engineering window and closes with it (checkbox in Options > AddOns to turn it off).
-- Where to get each schematic of the route: vendor and zone, for your faction.
+- New "Gear to craft and wear": up to three pieces you can craft and wear at your level, picked for your class (goggles, guns, trinkets, cloaks...).
+- Where to get every schematic: vendor and zone (for your faction), monster with zone and level, quest, or container. Shown for the route and for the gear suggestions.
+- Tools reminder checked against Wowhead: the Arclight Spanner is needed from 125, and no route recipe needs the Gyromatic Micro-Adjustor, so it is no longer asked for.
 - The recipe icon now shows the crafted item (same fix as Leatherworking Assistant, where some recipes showed the WoW logo).
 
 ## 1.1.0
@@ -29,7 +31,9 @@
 ## 1.2.0
 
 - La fenêtre s'ouvre toute seule à côté de la fenêtre d'Ingénierie et se ferme avec elle (case dans Options > AddOns pour le désactiver).
-- Où trouver chaque schéma de la route : vendeur et zone, pour ta faction.
+- Nouveau « À fabriquer pour t'équiper » : jusqu'à trois pièces à fabriquer et porter à ton niveau, choisies selon ta classe (lunettes, fusils, bijoux, capes…).
+- Où trouver chaque schéma : vendeur et zone (de ta faction), monstre avec sa zone et son niveau, quête ou coffre. Affiché pour la route et pour les pièces à fabriquer.
+- Rappel des outils vérifié sur Wowhead : la Clé plate arc-lumière sert à partir de 125, et aucune recette de la route n'a besoin du Micro-ajusteur gyromatique, il n'est donc plus demandé.
 - L'icône de la recette montre maintenant l'objet fabriqué (même correction que pour Assistant Travail du cuir, où certaines recettes affichaient le logo WoW).
 
 ## 1.1.0

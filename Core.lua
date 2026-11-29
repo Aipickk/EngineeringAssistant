@@ -199,12 +199,165 @@ function ns.ToolsNeeded(skill)
     return result
 end
 
-function ns.KnowsRecipe(spellID)
+----------------------------------------------------------------------
+-- Gear to craft and wear
+----------------------------------------------------------------------
+
+local ARMOR, QUIVER = 4, 11
+local CLOTH, LEATHER, MAIL = 1, 2, 3
+local WEAPON, GUN = 2, 3
+
+-- Can this class make good use of the item at its required level?
+local function Suits(class, classID, subClassID, equipLoc, reqLevel)
+    if equipLoc == "INVTYPE_TRINKET" then
+        return true
+    end
+    if classID == WEAPON then
+        return subClassID == GUN and (class == "HUNTER" or class == "WARRIOR" or class == "ROGUE")
+    end
+    if classID ~= ARMOR then
+        return false
+    end
+    if equipLoc == "INVTYPE_CLOAK" then
+        return true
+    end
+    if subClassID == CLOTH then
+        return class == "PRIEST" or class == "MAGE" or class == "WARLOCK"
+    end
+    if subClassID == LEATHER then
+        if class == "ROGUE" or class == "DRUID" then
+            return true
+        end
+        return (class == "HUNTER" or class == "SHAMAN") and reqLevel < 40
+    end
+    if subClassID == MAIL then
+        if class == "HUNTER" or class == "SHAMAN" then
+            return reqLevel >= 40
+        end
+        return (class == "WARRIOR" or class == "PALADIN") and reqLevel < 40
+    end
+    return false
+end
+
+local function ItemInfoInstant(itemID)
+    local getter = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+    if not getter then
+        return nil
+    end
+    local _, _, _, equipLoc, _, classID, subClassID = getter(itemID)
+    return classID, subClassID, equipLoc
+end
+
+-- Inventory slots for each kind of piece (bags hold quivers).
+local SLOT_IDS = {
+    INVTYPE_HEAD = { 1 }, INVTYPE_SHOULDER = { 3 }, INVTYPE_CHEST = { 5 }, INVTYPE_ROBE = { 5 },
+    INVTYPE_WAIST = { 6 }, INVTYPE_LEGS = { 7 }, INVTYPE_FEET = { 8 }, INVTYPE_WRIST = { 9 },
+    INVTYPE_HAND = { 10 }, INVTYPE_CLOAK = { 15 }, INVTYPE_QUIVER = { 20, 21, 22, 23 },
+    INVTYPE_BAG = { 20, 21, 22, 23 }, INVTYPE_TRINKET = { 13, 14 },
+    INVTYPE_RANGED = { 18 }, INVTYPE_RANGEDRIGHT = { 18 },
+}
+
+local function RequiredLevel(itemID)
+    local getter = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    if not getter then
+        return nil
+    end
+    local _, _, _, _, minLevel = getter(itemID)
+    return minLevel
+end
+
+local function IsEquipped(itemID)
+    local check = (C_Item and C_Item.IsEquippedItem) or IsEquippedItem
+    return check and check(itemID) and true or false
+end
+
+-- True when the player already has this piece (worn, in the bags or the bank),
+-- or already wears something of the same or higher level in that slot.
+local function AlreadyCovered(itemID, equipLoc, classID, reqLevel)
+    if IsEquipped(itemID) or ns.GetItemCount(itemID) > 0 then
+        return true
+    end
+    for _, slot in ipairs(SLOT_IDS[equipLoc] or {}) do
+        local worn = GetInventoryItemID and GetInventoryItemID("player", slot)
+        if worn then
+            local wornClass = ItemInfoInstant(worn)
+            local level = RequiredLevel(worn)
+            local sameKind = classID ~= QUIVER or wornClass == QUIVER
+            if sameKind and level and level >= reqLevel then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function KnowsRecipe(spellID)
     if IsPlayerSpell and IsPlayerSpell(spellID) then
         return true
     end
     return IsSpellKnown and IsSpellKnown(spellID) or false
 end
+ns.KnowsRecipe = KnowsRecipe
+
+-- Up to "count" pieces the player can craft now and wear soon, one per slot.
+-- Pieces the player already has, or slots already filled with gear of the
+-- same or higher level, are left out.
+-- Pieces whose recipe is known, that still give skill points, and of better
+-- quality come first. Returns { { spell, item, level, quality, source, known }, ... }
+function ns.GearSuggestions(skill, count)
+    if not ns.GEAR or not UnitClass then
+        return {}
+    end
+    local _, class = UnitClass("player")
+    local level = UnitLevel("player") or 1
+    local best = {}
+    for _, g in ipairs(ns.GEAR) do
+        local spell, item, learnAt, green, reqLevel, quality, source = unpack(g)
+        if reqLevel == 0 then
+            reqLevel = RequiredLevel(item) or 0
+        end
+        if learnAt <= skill and reqLevel > 0 and reqLevel <= level + 3 and reqLevel >= level - 4 then
+            local classID, subClassID, equipLoc = ItemInfoInstant(item)
+            if classID and Suits(class, classID, subClassID, equipLoc, reqLevel)
+                and not AlreadyCovered(item, equipLoc, classID, reqLevel) then
+                local known = KnowsRecipe(spell)
+                local score = (known and 1000 or 0) + (skill < green and 100 or 0) + quality * 10 + reqLevel
+                local slot = equipLoc or tostring(classID)
+                if not best[slot] or best[slot].score < score then
+                    best[slot] = { spell = spell, item = item, level = reqLevel, quality = quality,
+                        source = source, known = known, score = score }
+                end
+            end
+        end
+    end
+    local list = {}
+    for _, entry in pairs(best) do
+        list[#list + 1] = entry
+    end
+    table.sort(list, function(a, b) return a.score > b.score end)
+    while #list > (count or 3) do
+        table.remove(list)
+    end
+    return list
+end
+
+-- The rank to train next, if the player is close to their current cap
+-- and allowed to train it. Returns the rank table or nil.
+function ns.NextRankHint(skill, maxSkill)
+    if maxSkill >= ns.MAX_SKILL then
+        return nil
+    end
+    for _, rank in ipairs(ns.RANKS) do
+        if rank.max > maxSkill then
+            if skill >= rank.learnAt then
+                return rank
+            end
+            return nil
+        end
+    end
+    return nil
+end
+
 
 -- The rank to train next, if the player is close to their current cap
 -- and allowed to train it. Returns the rank table or nil.
@@ -355,6 +508,7 @@ SafeRegister("BANKFRAME_OPENED")
 SafeRegister("GET_ITEM_INFO_RECEIVED")
 SafeRegister("TRADE_SKILL_LIST_UPDATE")
 SafeRegister("PLAYER_LEVEL_UP")
+SafeRegister("PLAYER_EQUIPMENT_CHANGED")
 SafeRegister("TRADE_SKILL_SHOW")
 SafeRegister("TRADE_SKILL_CLOSE")
 

@@ -14,6 +14,8 @@
 Locales\enUS.lua
 Locales\frFR.lua
 Data.lua
+Gear.lua
+Schematics.lua
 Sources.lua
 Core.lua
 UI.lua

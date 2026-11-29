@@ -13,6 +13,7 @@ local WHITE = "Interface\\Buttons\\WHITE8X8"
 local LOGO = "Interface\\AddOns\\EngineeringAssistant\\Media\\Logo"
 ns.OPTIONS = { logo = LOGO, angle = 255, checks = { { "AUTO_OPEN", function() return ns.db.autoOpen end, function(v) ns.db.autoOpen = v end } } }
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
+local QUALITY_HEX = { [0] = "ff9d9d9d", "ffffffff", "ff1eff00", "ff0070dd", "ffa335ee", "ffff8000" }
 
 -- Workshop palette: dark steel with copper accents.
 local C = {
@@ -380,6 +381,8 @@ local function BuildStepPage()
         ui.matRows[i] = row
     end
 
+    ui.gearNote = Text(mats, "GameFontHighlightSmall", C.text, width - 20)
+
     ui.nextStep = Text(page, "GameFontHighlightSmall", C.muted, width)
     ui.nextStep:SetPoint("TOPLEFT", mats, "BOTTOMLEFT", 2, -10)
 
@@ -458,7 +461,35 @@ local function RefreshStepPage(skill)
             row:Hide()
         end
     end
-    ui.matsCard:SetHeight(26 + #mats * ROW_HEIGHT + 8)
+    local y = 26 + #mats * ROW_HEIGHT + 6
+    local gear = ns.GearSuggestions(skill, 3)
+    if #gear > 0 then
+        local lines = { L["GEAR_TITLE"] }
+        for _, g in ipairs(gear) do
+            local name = ns.GetItemName(g.item) or L["LOADING"]
+            local color = QUALITY_HEX[g.quality] or "ffffffff"
+            local where
+            if g.known then
+                where = L["GEAR_KNOWN"]
+            elseif g.source ~= "trainer" then
+                local recipe = ns.FindRecipeItem(g.spell, g.item)
+                local text = recipe and ns.RecipeSourceText(recipe, 1)
+                if text then
+                    where = string.format(L["GEAR_PATTERN_AT"], (text:gsub("^%u", string.lower)))
+                end
+            end
+            where = where or L["GEAR_SOURCE_" .. (g.source or "other")]
+            lines[#lines + 1] = string.format(L["GEAR_LINE"], color, name, g.level, where)
+        end
+        ui.gearNote:ClearAllPoints()
+        ui.gearNote:SetPoint("TOPLEFT", 10, -y)
+        ui.gearNote:SetText(table.concat(lines, "\n"))
+        ui.gearNote:Show()
+        y = y + ui.gearNote:GetStringHeight() + 8
+    else
+        ui.gearNote:Hide()
+    end
+    ui.matsCard:SetHeight(y + 2)
     ui.matsCard:Show()
 
     local nextStep = ns.STEPS[index + 1]

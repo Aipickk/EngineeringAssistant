@@ -40,7 +40,7 @@ ns.STEPS = {
       mats = { { 4382, 15 }, { 4375, 15 }, { 4377, 30 }, { 2592, 30 } } },    -- Explosive Sheep
     { min = 175, max = 194, spell = 12585, product = 10505, crafts = 51, source = "trainer",
       mats = { { 7912, 102 } } },                                             -- Solid Blasting Powder
-    { min = 194, max = 195, spell = 12590, product = 10498, crafts = 1,  source = "trainer", keep = true,
+    { min = 194, max = 195, spell = 12590, product = 10498, crafts = 1,  source = "trainer",
       mats = { { 3859, 4 } } },                                               -- Gyromatic Micro-Adjustor
     { min = 195, max = 200, spell = 12589, product = 10559, crafts = 5,  source = "trainer",
       mats = { { 3860, 15 } } },                                              -- Mithril Tube
@@ -78,18 +78,13 @@ ns.PARTS = {
     { item = 15992, mats = { { 12365, 2 } } },                           -- Dense Blasting Powder
 }
 
--- Where to get the schematics of the route (see Sources.lua for the format).
-ns.SOURCES = ns.SOURCES or {}
-ns.SOURCES[16042] = { spell = 19791, vendors = { -- Schematic: Thorium Widget
-    { "Gearcutter Cogspinner", { 1537 }, "A" }, { "Sovik", { 1637 }, "H" } } }
-ns.SOURCES[16047] = { spell = 19795, vendors = { -- Schematic: Thorium Tube
-    { "Xizzer Fizzbolt", { 618 }, "AH" } } }
-
 -- Tools engineers keep in their bags, from the skill where the route needs them.
+-- Checked against Wowhead (29 November 2026): the route's recipes ask for the
+-- Blacksmith Hammer from 30 and the Arclight Spanner from 125; none of them
+-- needs the Gyromatic Micro-Adjustor.
 ns.TOOLS = {
     { item = 5956,  from = 30 },  -- Blacksmith Hammer (bought from trade vendors)
-    { item = 6219,  from = 51 },  -- Arclight Spanner (made at 50)
-    { item = 10498, from = 195 }, -- Gyromatic Micro-Adjustor (made at 194)
+    { item = 6219,  from = 125 }, -- Arclight Spanner (made at 50)
 }
 
 -- Profession ranks: highest skill each rank allows, the skill at which the
