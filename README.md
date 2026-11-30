@@ -42,6 +42,10 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 MIT. Made by Aipickk.
 
 
+## Fonts
+
+The window uses Barlow Condensed and Russo One, under the SIL Open Font License (license files in Media/Fonts).
+
 ---
 
 # Assistant Ingénierie
@@ -86,3 +90,7 @@ Tu peux aussi l'ouvrir depuis le menu des addons à côté de la minicarte. Fais
 ## Licence
 
 MIT. Créé par Aipickk.
+
+## Polices
+
+La fenêtre utilise Barlow Condensed et Russo One, sous licence SIL Open Font License (fichiers de licence dans Media/Fonts).

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- New look, "Explosive Goblin": dark metal with a yellow border and hazard stripes, so the window can be recognised at a glance.
+- New fonts: Russo One for titles and Barlow Condensed for text (SIL Open Font License, in Media\Fonts). If the game can't load them, it keeps its own font.
+
 ## 1.2.5
 
 - Fix: closing the profession window no longer brings back a window it had hidden on another profession tab. Closing the profession window now closes the assistants with it, including one you had opened with the minimap button.
@@ -48,6 +53,11 @@
 ---
 
 # Journal des modifications
+
+## 1.3.0
+
+- Nouvelle apparence, « Gobelin explosif » : métal sombre avec une bordure jaune et des rayures de danger, pour reconnaître la fenêtre au premier coup d'œil.
+- Nouvelles polices : Russo One pour les titres et Barlow Condensed pour le texte (licence SIL Open Font License, dans Media\Fonts). Si le jeu ne peut pas les charger, il garde sa propre police.
 
 ## 1.2.5
 
