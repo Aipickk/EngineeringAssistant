@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3
+
+- French client: the names of vendors, trainers, monsters, quests and containers are now in French ("Blizrik Chevrotine", "Fantassin ragenclume"). Names WoW Forever added since Classic stay in English for now.
+
 ## 1.3.2
 
 - The skill bar text now has a soft shadow instead of a thick outline: cleaner and still readable over the filled bar.

@@ -42,6 +42,10 @@ You can also open it from the addon menu next to the minimap. Drag the window to
 MIT. Made by Aipickk.
 
 
+## Names in French
+
+On a French client, the names of vendors, trainers, monsters, quests and containers are shown in French. They come from the French World of Warcraft Classic database of pfQuest (github.com/shagu/pfQuest, MIT license). Names that WoW Forever added since Classic stay in English for now.
+
 ## Fonts
 
 The window uses Barlow Condensed and Russo One, under the SIL Open Font License (license files in Media/Fonts).
@@ -90,6 +94,10 @@ Tu peux aussi l'ouvrir depuis le menu des addons à côté de la minicarte. Fais
 ## Licence
 
 MIT. Créé par Aipickk.
+
+## Noms en français
+
+Sur un client français, les noms des vendeurs, des maîtres, des monstres, des quêtes et des coffres sont en français. Ils viennent de la base française de World of Warcraft Classic de pfQuest (github.com/shagu/pfQuest, licence MIT). Les noms que WoW Forever a ajoutés depuis Classic restent en anglais pour l'instant.
 
 ## Polices
 
