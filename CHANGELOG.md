@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- Fix: the first time you opened the window after logging in, some of its texts could stay empty until a /reload. The window's fonts now load as soon as you log in, and its texts are written again once the fonts are ready.
+
 ## 1.5.0
 
 - New **Camp** tab: the camp objects of the profession, whether you know each one, where to learn it and its materials: Reagent Bot (trainer, skill 20), Repair Bot (blueprint from Sneed, The Deadmines, skill 140) and Anarchist's Workbench (blueprint from Ezra Grimm, Stratholme, skill 300; its Essence of Anarchy also drops from Ezra Grimm).
