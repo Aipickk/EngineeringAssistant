@@ -16,6 +16,7 @@
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
 - Hover a recipe or a material to see its tooltip.
 - **Merchant's Favor**: the 28 schematics sold by the Azeroth Commerce Authority (Alliance) and Durotar Supply and Logistics (Horde) camps show their price in Merchant's Favor, the reputation they need (Friendly or Honored) and how to earn the Favor (fill Waylaid Crates and hand them in at the camp).
+- **Camp tab**: the camp objects of the profession (Reagent Bot (trainer, skill 20), Repair Bot (blueprint from Sneed, The Deadmines, skill 140) and Anarchist's Workbench (blueprint from Ezra Grimm, Stratholme, skill 300; its Essence of Anarchy also drops from Ezra Grimm)), whether you know each one, and its materials. Below, every reputation your recipes ask for: your standing, how much you still need, and how to gain it (repeatable turn-ins with the items and how many, quests and zones). Recipes sold against a reputation also show how much you still need.
 
 ## Commands
 
@@ -71,6 +72,7 @@ The window uses Barlow Condensed and Russo One, under the SIL Open Font License 
 - Les noms des recettes et des objets viennent du jeu, dans la langue de ton client. L'interface est en français et en anglais.
 - Survole une recette ou un matériau pour voir son infobulle.
 - **Faveur marchande** : les 28 schémas vendus par les camps de l'Autorité commerciale d'Azeroth (Alliance) et des Transports logistiques Durotar (Horde) indiquent leur prix en Faveurs marchandes, la réputation demandée (Amical ou Honoré) et comment gagner la Faveur (remplir des Caisses égarées et les rapporter au camp).
+- **Onglet Camp** : les objets de camp du métier (Robot vendeur de composants (maître, compétence 20), Robot réparateur (plan sur Sneed, Les Mortemines, compétence 140) et Établi d'anarchiste (plan sur Ezra Grimm, Stratholme, compétence 300 ; son Essence d'anarchie tombe aussi sur Ezra Grimm)), si tu connais chacun, et ses composants. En dessous, chaque réputation que demandent tes recettes : où tu en es, combien il te manque et comment la gagner (objets à rendre en boucle et combien, quêtes et zones). Les recettes vendues contre une réputation indiquent aussi combien il te manque.
 
 ## Commandes
 

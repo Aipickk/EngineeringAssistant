@@ -4,7 +4,7 @@
 ## Notes: Shows your next Engineering step from 1 to 300, the parts and materials you still need, and the tools to carry.
 ## Notes-frFR: Affiche ta prochaine étape d'Ingénierie de 1 à 300, les pièces et matériaux qu'il te manque, et les outils à avoir sur toi.
 ## Author: Aipickk
-## Version: 1.4.1
+## Version: 1.5.0
 ## Category: Professions
 ## Category-frFR: Métiers
 ## IconTexture: Interface\AddOns\EngineeringAssistant\Media\Logo
@@ -18,6 +18,9 @@ Data.lua
 Gear.lua
 Schematics.lua
 Sources.lua
+CampData.lua
+Reputation.lua
+Camp.lua
 Core.lua
 Theme.lua
 UI.lua
