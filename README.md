@@ -11,6 +11,7 @@
 - **Gear to craft and wear**: under the materials, up to three pieces you can craft now and wear at your level, one per slot, picked for your class (goggles, guns, trinkets, cloaks...). Pieces whose recipe you know and that still give skill points come first; otherwise the note says where to get the schematic: the vendor and zone, the monster with its zone and level, or the quest. Pieces you already have, or slots where you already wear gear of the same or higher level, are hidden.
 - Reminds you to train the next rank (Journeyman, Expert, Artisan) when you reach it, with the character level it needs.
 - Smart shopping list from your current skill to 300. Engineering reuses its own parts (bolts, blasting powder, tubes, frameworks...): the list does not ask you to buy parts the route makes for you. When the route uses more of a part than it makes, it tells you how many extra to craft and adds their materials to the list.
+- **Auction House prices**: each missing material shows what it costs at the Auction House, with the total for the current step and for the whole shopping list. Prices come from your own Auction House searches, from Gold Rush when it is installed (full scans), or from Auctionator or TSM. The tooltip shows the price of one unit, where it comes from and how old it is. Materials sold by a merchant (threads, dyes, salt, flux, vials, spices...) are left out. Can be turned off in the settings.
 - Progress bar per material and a button to hide what you already have.
 - Opens by itself next to the Engineering window, and closes with it. You can turn this off in the settings.
 - Recipe and item names come from the game, so they appear in your client's language. The interface is in English and French.
@@ -22,6 +23,7 @@
 
 - `/enga` or `/inge`: show or hide the window
 - `/enga list` or `/inge courses`: open the shopping list tab
+- **Prix à l'hôtel des ventes** : chaque composant qui manque affiche son prix à l'hôtel des ventes, avec le total pour l'étape en cours et pour toute la liste de courses. Les prix viennent de tes propres recherches à l'hôtel des ventes, de Gold Rush s'il est installé (relevés complets), ou d'Auctionator ou TSM. L'infobulle montre le prix d'une unité, d'où il vient et de quand il date. Les composants vendus par un marchand (fils, teintures, sel, flux, fioles, épices…) sont laissés de côté. Se désactive dans les réglages.
 - `/enga reset`: move the window back to its default position
 - `/enga help` or `/inge aide`: list the commands
 
